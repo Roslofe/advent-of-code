@@ -1,13 +1,10 @@
 import re, time
 from functools import partial
 
-def part1():
-  start_time = time.time()
-
-  with open("2026/day05/data.txt", "r") as file:
-    buttons = file.read().split()
-
-  # form the functions for augmenting the numbers
+"""
+  A helper function for forming the button operations.
+"""
+def parse_buttons(buttons):
   presses = []
   for button in buttons:
     match button:
@@ -41,6 +38,16 @@ def part1():
       # Backspace
       case "[bksp]":
         presses.append(lambda x: int("0" + str(x)[:-1]))
+  return presses
+
+def part1():
+  start_time = time.time()
+
+  with open("2026/day05/data.txt", "r") as file:
+    buttons = file.read().split()
+
+  # form the functions for augmenting the numbers
+  presses = parse_buttons(buttons)  
 
   seen = set([0])
 
@@ -73,8 +80,43 @@ def part1():
 
   print(f"Day 5 part 1:\n\tSum of reachable buttons: {button_sum}\n\tDuration: {end_time - start_time:.3f}s")
 
+def part2():
+  start_time = time.time()
+
+  with open("2026/day05/data.txt", "r") as file:
+    buttons = file.read().split()
+
+  presses = parse_buttons(buttons)
+
+  seen = set([0])
+
+  # Operations that need to be analyzed
+  to_test = [(0, operation) for operation in presses]
+
+  while to_test:
+    curr_value, button = to_test.pop(0)
+
+    # Apply the operation
+    updated_value = button(curr_value)
+
+    # If any halting condition is met, no further action needed
+    # Conditions: The value has been seen before, the current value did not change, 
+    # or the resultant value is longer than 4 digits
+    if updated_value in seen or updated_value == curr_value or len(str(updated_value)) > 4:
+      continue
+
+    # Otherwise, add the new value to the seen values, and continue searching
+    seen.add(updated_value)
+    to_test.extend([updated_value, operation] for operation in presses)
+
+  button_sum = sum(seen)
+  end_time = time.time()
+  
+  print(f"Day 5 part 2:\n\tSum of button presses: {button_sum}\n\tDuration: {end_time - start_time:.3f}s")
+
 
 
 
 if __name__ == "__main__":
   part1()
+  part2()
