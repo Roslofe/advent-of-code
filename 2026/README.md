@@ -13,6 +13,6 @@
 | 7   | :white_check_mark: |                    |
 | 8   | :white_check_mark: |                    |
 | 9   | :white_check_mark: |                    |
-| 10  |                    |                    |
+| 10  | :white_check_mark: |                    |
 | 11  |                    |                    |
 | 12  |                    |                    |
