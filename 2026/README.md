@@ -14,5 +14,5 @@
 | 8   | :white_check_mark: |                    |
 | 9   | :white_check_mark: |                    |
 | 10  | :white_check_mark: |                    |
-| 11  |                    |                    |
+| 11  | :white_check_mark: |                    |
 | 12  |                    |                    |
